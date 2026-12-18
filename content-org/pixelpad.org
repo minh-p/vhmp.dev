@@ -1652,6 +1652,9 @@ If the distance is 100 or less, the player is within the chaser's detection rang
 Otherwise, the chaser does not chase the player.
 
 *** One-Axis Linear Interpolation
+:PROPERTIES:
+:ID:       20ae4cec-6bae-4039-a69a-df4ae97fe3c6
+:END:
 
 Now that we know how to detect the player, we need to make the chaser move toward them.
 
@@ -2323,8 +2326,8 @@ For now, just form a condition for an if-statement using this function that we j
       print("Start Chasing")
 #+END_SRC
 #+end_details
-*** Chaser Movement (WIP)
-Come back at a later time because this section is not finished yet.
+*** Chaser Movement
+Okay, so now we have the code for getting the distance between two points in 2D, which is the function =shortest distance=.
 * Practice
 :PROPERTIES:
 :EXPORT_FILE_NAME: extra-practice
