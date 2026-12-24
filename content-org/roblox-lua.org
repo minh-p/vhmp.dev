@@ -420,7 +420,7 @@ Our table is going to hold keys which are going to the characters' name. The nam
 *** Double Jumping
 Because Roblox lets the player control their character completely, the double jumping mechanic can be done with a local script
 
-#+attr_html: StarterPlayerScripts/DoubleJump (Local Script)
+#+attr_html: :filename StarterPlayer/StarterPlayerScripts/PlayerSpawning (Local Script)
 #+BEGIN_SRC lua
     -- Double Jumping
 
@@ -506,7 +506,7 @@ Here are some resources you look at for you =local script=.
 
 #+attr_shortcode: :title Solution - Local Script
 #+begin_details
-#+attr_html: :filename: ReplicatedFirst/Menu/MenuFrame/TextButton
+#+attr_html: :filename ReplicatedFirst/Menu/MenuFrame/TextButton
 #+BEGIN_SRC lua
   menuButton = script.Parent
   spawnRemoteEvent = ReplicatedStorage:WaitForChild("SpawnRemoteEvent")
