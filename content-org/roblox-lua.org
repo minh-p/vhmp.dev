@@ -1399,6 +1399,535 @@ You can compare strings. Whether the first string is "larger" than the second st
   end
 #+END_SRC
 #+end_details
+** Assessment - Events
+This small assessment will check your ability to understand events in Roblox alongside concepts such as variables and functions.
+
+Attribution (AI-Assistant): Chat GPT 6.2 Sol.
+*** A. Function Review
+**** A1. What's the Difference Between Defining a Function and Calling (Using) It?
+Answer in 2 concise short sentences.
+
+#+attr_shortcode: :title Example solution
+#+begin_details
+1. Defining Function
+   
+   A. Give it a name and as well as where it is (in the script versus a table)
+   
+   B. List Parameters - variables standing for accepted inputs (e.g. =sum(number1, number2)=)
+2. Calling Function
+   
+   A. Use its name or call it as a member of a table (e.g. =doSomething()= or =things.doSomething()=)
+
+   B. Provide the necessary inputs (e.g. =sum(1, 2)=)
+#+end_details
+**** A2. Read the code - Identify Function Name, Parameters, Arguments, and Values It Printed
+#+BEGIN_SRC lua
+  local function double(number)
+     return number * 2
+  end
+
+  local result = double(5)
+  print(result)
+#+END_SRC
+
+1. Function's name?
+2. Parameters of the function?
+3. Arguments of the function?
+4. What value does the code print?
+
+#+attr_shortcode: :title Solution
+#+begin_details
+1. double
+2. number
+3. 5
+4. 10
+#+end_details
+*** B. Roblox Events and Touched Events
+****** B1. What Is an Event?
+Answer in 2 concise sentences.
+
+Provide two examples of actions that might cause an event to occur in Roblox.
+
+#+attr_shortcode: :title Example solution
+#+begin_details
+An event represents something happening in a program. When an event occurs, the functions connected to that event can be called.
+
+Examples:
+1. A player clicks a button.
+2. A moving part touches another part.
+#+end_details
+
+****** B2. Understand the Touched Event
+Assume the following script is located inside a Part named =Pad=.
+
+#+BEGIN_SRC lua
+  local pad = script.Parent
+
+  local function onTouch(otherPart)
+     print(otherPart.Name)
+  end
+
+  pad.Touched:Connect(onTouch)
+
+  print("Ready")
+#+END_SRC
+
+1. What is printed when the script first runs?
+2. Is =onTouch= called immediately when the script runs?
+3. When does =onTouch= get called?
+4. What does the parameter =otherPart= represent?
+5. What is printed when a Part named =Ball= touches =Pad=?
+
+#+attr_shortcode: :title Solution
+#+begin_details
+1. Ready.
+2. No. The function is connected to the event.
+3. When the Touched event fires.
+4. The other Part that touched Pad.
+5. Ball.
+#+end_details
+
+****** B3. What Does the Connect Function Do?
+Consider the following statement:
+
+#+BEGIN_SRC lua
+  pad.Touched:Connect(onTouch)
+#+END_SRC
+
+1. What event are we referring to?
+2. What argument are we providing to the Connect function?
+3. What is the purpose of the Connect function?
+4. Who is responsible for calling =onTouch= when the event occurs?
+
+#+attr_shortcode: :title Solution
+#+begin_details
+1. The Touched event belonging to Pad.
+2. The function =onTouch=.
+3. Connect registers a function so that it can be called whenever the event fires.
+4. Roblox's event system.
+#+end_details
+
+****** B4. Identify and Correct the Mistake
+Assume that =onTouch= has already been defined.
+
+#+BEGIN_SRC lua
+  pad.Touched:Connect(onTouch())
+#+END_SRC
+
+1. What is wrong with the statement above?
+2. Rewrite the statement correctly.
+3. Explain the difference between =onTouch= and =onTouch()=.
+
+#+attr_shortcode: :title Solution
+#+begin_details
+Using =onTouch()= attempts to call the function immediately instead of providing the function itself to Connect.
+
+#+BEGIN_SRC lua
+  pad.Touched:Connect(onTouch)
+#+END_SRC
+
+- =onTouch= refers to the function.
+- =onTouch()= calls the function.
+#+end_details
+
+****** B5. Connecting Multiple Functions to an Event
+Read the following code.
+
+#+BEGIN_SRC lua
+  local pad = script.Parent
+
+  local function functionA()
+     print("Hello")
+  end
+
+  local function functionB()
+     print("World")
+  end
+
+  pad.Touched:Connect(functionA)
+  pad.Touched:Connect(functionB)
+#+END_SRC
+
+1. How many functions are connected to the Touched event?
+2. Which functions are called when the event fires?
+3. What messages are printed?
+4. Does connecting =functionB= replace the connection to =functionA=?
+
+#+attr_shortcode: :title Solution
+#+begin_details
+1. Two functions.
+2. Both functionA and functionB.
+3. Hello and World. Do not assume a particular execution order.
+4. No. An event can have multiple connected functions.
+#+end_details
+
+*** C. Understanding How Events Might Work Internally
+
+The following exercises present a simplified model of an event system using familiar programming concepts.
+
+Roblox does not necessarily implement its events exactly this way.
+
+****** C1. Storing Functions Inside a Table
+Consider the following code.
+
+#+BEGIN_SRC lua
+  local functions = {}
+
+  local function sayHello()
+     print("Hello")
+  end
+
+  local function sayGoodbye()
+     print("Goodbye")
+  end
+
+  table.insert(functions, sayHello)
+  table.insert(functions, sayGoodbye)
+#+END_SRC
+
+1. How many elements are stored inside the table?
+2. What type of values are stored inside the table?
+3. Does inserting a function into the table call that function?
+4. Write a statement that calls the first function stored inside the table.
+
+#+attr_shortcode: :title Solution
+#+begin_details
+1. Two elements.
+2. Functions.
+3. No. We are only storing references to the functions.
+4. The following statement calls the first function.
+
+#+BEGIN_SRC lua
+  functions[1]()
+#+END_SRC
+#+end_details
+
+****** C2. Implementing Our Own Connect Function
+Complete the following code so that the Connect function stores any function provided to it inside the =listeners= table.
+
+#+BEGIN_SRC lua
+  local listeners = {}
+
+  local function Connect(callback)
+     -- Complete this function.
+  end
+
+  local function sayHello()
+     print("Hello")
+  end
+
+  local function sayGoodbye()
+     print("Goodbye")
+  end
+
+  Connect(sayHello)
+  Connect(sayGoodbye)
+#+END_SRC
+
+1. Complete the Connect function.
+2. Explain the purpose of the =callback= parameter.
+3. How many functions are stored inside =listeners= after the script runs?
+
+#+attr_shortcode: :title Solution
+#+begin_details
+
+#+BEGIN_SRC lua
+  local function Connect(callback)
+     table.insert(listeners, callback)
+  end
+#+END_SRC
+
+- The callback parameter represents the function provided to Connect.
+- Two functions are stored inside listeners.
+
+#+end_details
+
+****** C3. Calling All Connected Functions
+Assume the following table already contains three functions.
+
+#+BEGIN_SRC lua
+  local listeners = {functionA, functionB, functionC}
+
+  for i = 1, #listeners do
+     -- Complete this statement.
+  end
+#+END_SRC
+
+1. What does =#listeners= represent?
+2. How many times will the loop iterate?
+3. Complete the loop so that every function inside the table is called.
+
+#+attr_shortcode: :title Solution
+#+begin_details
+1. The number of elements inside the table.
+2. Three times.
+3. The completed loop is:
+
+#+BEGIN_SRC lua
+  for i = 1, #listeners do
+     listeners[i]()
+  end
+#+END_SRC
+#+end_details
+
+****** C4. Implementing a Simplified Touched Event
+
+Assume we have an imaginary function called =isTouching()=.
+
+It returns either =true= or =false= depending on whether two particular parts are currently touching each other.
+
+Complete the missing parts of the following event system.
+
+#+BEGIN_SRC lua
+  local listeners = {}
+
+  local function Connect(callback)
+     -- A. Store the provided function.
+  end
+
+  local function message()
+     print("Touch!")
+  end
+
+  local function score()
+     print("Point!")
+  end
+
+  Connect(message)
+  Connect(score)
+
+  local wasTouching = false
+
+  while true do
+     local touching = isTouching()
+
+     if touching and not wasTouching then
+        for i = 1, #listeners do
+           -- B. Call the connected function.
+        end
+     end
+
+     -- C. Update wasTouching.
+
+     task.wait(0.1)
+  end
+#+END_SRC
+
+1. Complete A, B, and C.
+2. What is the purpose of the listeners table?
+3. What is the purpose of the while loop?
+4. What condition must be satisfied before the connected functions are called?
+5. Why do we have the variable =wasTouching=?
+
+#+attr_shortcode: :title Solution
+#+begin_details
+
+#+BEGIN_SRC lua
+  local listeners = {}
+
+  local function Connect(callback)
+     table.insert(listeners, callback)
+  end
+
+  local function message()
+     print("Touch!")
+  end
+
+  local function score()
+     print("Point!")
+  end
+
+  Connect(message)
+  Connect(score)
+
+  local wasTouching = false
+
+  while true do
+     local touching = isTouching()
+
+     if touching and not wasTouching then
+        for i = 1, #listeners do
+           listeners[i]()
+        end
+     end
+
+     wasTouching = touching
+
+     task.wait(0.1)
+  end
+#+END_SRC
+
+- The listeners table stores connected functions.
+- The while loop repeatedly checks whether the parts are touching.
+- The functions are called when the parts are currently touching but were not previously touching.
+- The wasTouching variable prevents the functions from repeatedly executing while the same contact continues.
+
+#+end_details
+
+****** C5. Trace the Event System
+Using the completed event system from C4, determine what is printed during each iteration of the while loop.
+
+Initially, =wasTouching= is false.
+
+| Iteration | touching | Printed output |
+|-----------+----------+----------------|
+|         1 | false    |                |
+|         2 | true     |                |
+|         3 | true     |                |
+|         4 | false    |                |
+|         5 | true     |                |
+|         6 | false    |                |
+
+#+attr_shortcode: :title Solution
+#+begin_details
+
+| Iteration | touching | Printed output |
+|-----------+----------+----------------|
+|         1 | false    | Nothing        |
+|         2 | true     | Touch!, Point! |
+|         3 | true     | Nothing        |
+|         4 | false    | Nothing        |
+|         5 | true     | Touch!, Point! |
+|         6 | false    | Nothing        |
+
+The connected functions are called only when the touching state changes from false to true.
+
+#+end_details
+
+****** C6. Explain the Relationship Between Events and Functions
+Answer each question in 1-2 concise sentences.
+
+1. Why might an event need to store a list of functions?
+2. Why might an event system need to repeatedly check whether a condition has been satisfied?
+3. What does Connect allow programmers to do?
+4. Why do programmers not need to write their own while loop when using Roblox's Touched event?
+
+#+attr_shortcode: :title Example solution
+#+begin_details
+1. Multiple functions may need to respond to the same event.
+2. The simplified event system needs to detect when the condition becomes true.
+3. Connect allows programmers to register functions that should be called when an event fires.
+4. Roblox's engine already handles event detection and calls the connected functions.
+#+end_details
+
+*** D. Practical Roblox Studio Assessment
+
+Create a touch-activated platform that responds differently depending on which Part touches it.
+
+****** D1. Set Up the Environment
+
+Create the following objects inside Workspace:
+
+| Object  | Anchored | Purpose                     |
+|---------+----------+-----------------------------|
+| Pad     | true     | Detects contact             |
+| Trigger | false    | Activates the platform      |
+| Decoy   | false    | Does not activate the pad   |
+
+1. Insert a Script inside Pad.
+2. Ensure that CanTouch is enabled for all three Parts.
+3. Set Pad to a color other than green.
+4. Test Trigger and Decoy separately by allowing each Part to fall onto Pad.
+
+****** D2. Create the First Event Listener
+
+Write a function named =onTouch= that accepts a parameter named =otherPart=.
+
+The function must:
+
+1. Check whether the Part that touched Pad is named Trigger.
+2. Change Pad's color to green if the condition is satisfied.
+3. Print "Activated" if the condition is satisfied.
+4. Do nothing if the Part that touches Pad is named Decoy.
+
+Connect this function to Pad's Touched event.
+
+#+attr_shortcode: :title Example solution
+#+begin_details
+
+#+BEGIN_SRC lua
+  local pad = script.Parent
+
+  local function onTouch(otherPart)
+     if otherPart.Name == "Trigger" then
+        pad.Color = Color3.fromRGB(0, 255, 0)
+        print("Activated")
+     end
+  end
+
+  pad.Touched:Connect(onTouch)
+#+END_SRC
+
+#+end_details
+
+****** D3. Create a Second Event Listener
+
+Without removing the previous function or its connection, create another function named =logTouch=.
+
+This function must:
+
+1. Accept a parameter named =otherPart=.
+2. Print the name of any Part that touches Pad.
+3. Be connected to the same Touched event.
+
+#+attr_shortcode: :title Example solution
+#+begin_details
+
+#+BEGIN_SRC lua
+  local function logTouch(otherPart)
+     print(otherPart.Name)
+  end
+
+  pad.Touched:Connect(logTouch)
+#+END_SRC
+
+Both functions are now connected to the same event.
+
+#+end_details
+
+****** D4. Test Your Program
+
+Run your program and test both Parts individually.
+
+Reset Pad to its original color between tests.
+
+Complete the following table based on your observations.
+
+| Action            | Printed output | Does Pad become green? |
+|-------------------+----------------+------------------------|
+| Trigger touches Pad |              |                        |
+| Decoy touches Pad   |              |                        |
+
+#+attr_shortcode: :title Expected results
+#+begin_details
+
+| Action              | Printed output     | Does Pad become green? |
+|---------------------+--------------------+------------------------|
+| Trigger touches Pad | Trigger, Activated | Yes                    |
+| Decoy touches Pad   | Decoy              | No                     |
+
+The messages may appear in a different order or repeat if multiple physical contacts occur.
+
+#+end_details
+
+****** D5. Demonstrate Your Understanding
+
+Demonstrate your program to your instructor and answer the following questions verbally.
+
+1. When are the two functions defined?
+2. When are the two functions called?
+3. Why are both functions called when Decoy touches Pad, even though Pad does not change color?
+4. Why did we not need to write a while loop?
+5. What would happen if neither function were connected to the Touched event?
+
+#+attr_shortcode: :title Example solution
+#+begin_details
+1. When the script executes their function definitions.
+2. When the Touched event fires.
+3. Both functions are connected to the event, but the condition inside onTouch is false.
+4. Roblox handles detecting contact and calling the connected functions.
+5. Neither function would automatically respond to the Touched event.
+#+end_details
 * Luau Primer (WIP)
 :PROPERTIES:
 :EXPORT_FILE_NAME: luau-primer
